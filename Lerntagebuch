@@ -1,0 +1,31 @@
+Lerntagebuch fürs Projekt
+
+03.12.26
+Erste Idee: Sudoku Level generieren
+Ich hab mir angeschaut wie es überhaupt funktioniert und realisiert, dass es für ein erstes Projekt etwas zu anspruchsvoll für mich war.
+
+10.12.2026
+Neue Idee die jetzt auch realisiert wird: Pisti
+Pisti ist ein türkisches Kartenspiel das man mit bis zu vier Personen spielen kann, aber ich complementiere es erstmal für 2 Spieler der einfachheitshalber.
+
+Wie funktioniert es?
+
+2 Spieler
+52 Karten Deck
+jeder Spieler hat 4 Karten am anfang jeder Runde.
+in der ersten Runde liegen vier Karten in der Mitte, dabei zählt immer die oberste Karte.
+(Definition einer Runde: Man spielt die vier Karten weg, dann fängt eine neue Runde an, dann bekommt man neue 4 Karten).
+
+Ziel des Spieles:
+Karten zu sammeln die Punkte geben, indem man die selbe Zahl/Buchstaben drauflegt wie die oberste Karte in der Mitte. Der Bube ist hier sozusagen ein "Joker", mit ihm kann man auch so die Karten in der Mitte einsammeln.
+
+Punkteverteilung:
+Ass jeweils ein Punkt
+Bube jeweils ein Punkt
+10 Kreuz gibt 3 Punkte
+2 Karo gibt 2 Punkte
+
+Extra Punkte:
+wer die meisten Karten am Ende gesammtelt hat bekommt 3 Punkte
+Wer einen sogenannten "Pisti" wirft bekommt 10 Punkte, einen Pisti wirft man wenn in der mitte genau eine Karte liegt, man am Zug ist und die selbe Zahl/Buchstaben wirft
+Wer einen Bube Pisti wirft bekommt 20 Punkte. das ist das selbe wie ein normaler Pisti nur mit Buben (passiert selten)
