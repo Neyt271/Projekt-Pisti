@@ -1,10 +1,14 @@
 Lerntagebuch fürs Projekt
 
-03.12.26
+**03.12.26**
+
+
 Erste Idee: Sudoku Level generieren
 Ich hab mir angeschaut wie es überhaupt funktioniert und realisiert, dass es für ein erstes Projekt etwas zu anspruchsvoll für mich war.
 
-10.12.2026
+**10.12.2026**
+
+
 Neue Idee die jetzt auch realisiert wird: Pisti
 Pisti ist ein türkisches Kartenspiel das man mit bis zu vier Personen spielen kann, aber ich complementiere es erstmal für 2 Spieler der einfachheitshalber.
 
@@ -29,3 +33,42 @@ Extra Punkte:
 wer die meisten Karten am Ende gesammtelt hat bekommt 3 Punkte
 Wer einen sogenannten "Pisti" wirft bekommt 10 Punkte, einen Pisti wirft man wenn in der mitte genau eine Karte liegt, man am Zug ist und die selbe Zahl/Buchstaben wirft
 Wer einen Bube Pisti wirft bekommt 20 Punkte. das ist das selbe wie ein normaler Pisti nur mit Buben (passiert selten)
+
+**17.12.2026**
+
+
+Wie implementiere ich es in C?
+
+52 Karten werden zufällig gemischt, vier karten werden in die Mitte gelegt wobei aber nur die oberste Karte angezeigt wird, die zwei Spieler bekommen auch jeweils vier Karten.
+P1 fängt an, legt eine seiner Karte. Es wird geprüft ob wer Wert der selbe ist, wenn ja, wird noch geprüft ob in der mitte nur eine Karte liegt wegen dem Pisti mit 10 Punkten (Pisti), dann werden die Karten zum Sammelstapel von P1 hinzugefügt. sonst ist P2 dran.
+Bei P2 passiert dann genau das selbe. Wenn ein Bube gelegt wird, wird nur überprüft ob in der mitte eine karte liegt und ob ein ein Bube ist, beide bedingungen erfüllt gibt 20 Punkte (Bube Pisti).
+
+die Anzeige erfolgt in der Konsole:
+
+Oberste Karte in der Mitte { XX }
+Anzahl der Karten in der Mitte { XX }
+Karten von P1   { XX, XX, XX, XX}
+Karten von P2   { XX, XX, XX, XX}
+
+=================================
+
+Ich hab jetzt erstmal ein Array erstellt mit dem Kartendeck, also mit den 52 Karten:
+const char *karten[52] = {
+    "Kreuz 2", "Kreuz 3", "Kreuz 4", ......
+}
+
+Dann würde ich das Spiel anfangen indem es aus dem Array eine zufällige Karte nimmt und es in die Mitte legt, das vier mal.
+dann jeweils den spielern vier karten gibt.
+
+mit den Bibliotheken <stdlib.h> und <time.h> erstelle ich eine Zufallszahl zwischen 0 und 51:
+srand(time(NULL)); // initialisierung Zufallsgenerator
+int anzahl = 52; // verbleibende Karten
+const *char *mitte[52]; // Erstellung des Arrays für die Mitte
+int anzahlMitte = 0; // Counter für Karten in der Mitte, startet bei null
+
+dann eine for schleife mit int i = 0; i < 4; i++ // damit sollen 4 Karten gezogen werden
+int zahl = rand() & anzahl; //eine zufällige Karte aus den verbleibenden Karten
+mitte[anzahlMitte] = karten[zahl]; // in den ersten slot des arrays wird die erste zufällige Karte gelegt
+anzahlMitte++; // dann geht es auf den zweiten slot
+
+
