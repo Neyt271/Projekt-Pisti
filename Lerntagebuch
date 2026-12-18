@@ -70,5 +70,61 @@ dann eine for schleife mit int i = 0; i < 4; i++ // damit sollen 4 Karten gezoge
 int zahl = rand() & anzahl; //eine zufällige Karte aus den verbleibenden Karten
 mitte[anzahlMitte] = karten[zahl]; // in den ersten slot des arrays wird die erste zufällige Karte gelegt
 anzahlMitte++; // dann geht es auf den zweiten slot
+das wird wiederholt bis vier karten in der Mitte liegen
 
+**18.12.2026**
+
+for (int j = zahl; j < anzahl - 1; j++) {
+        karten[j] = karten[j + 1];} // Die Karten alle um eins verschieben um die gezogenen Karten aus dem Deck zu entfernen
+anzahl--; // verringere die Anzahl der Karten im Deck
+
+Für die Überprüfung was gerade passiert lasse ich mir mit printf die Mitte und das Deck anzeigen lassen
+und damit es nicht immer eine neue Mitte generiert hab ich die initiallisierung des Zufallgenerators auskommentiert.
+*************
+//Überprüfung was in der Mitte ist und was im Deck übrig geblieben ist:
+
+// printf("Karten in der Mitte:\n");
+// for (int i = 0; i < anzahlMitte; i++) {
+//     printf("%s\n", mitte[i]);
+// }
+
+// printf("Restliche Karten im Deck:\n");
+// for (int i = 0; i < anzahl; i++) {         // Wenn man statt anzahl die 52 hinschreibt zeigt es das ganze array und die letzten vier Karten sind die selben aber das ist egal weil ich rechne mit anzahl weiter.
+//     printf("%s\n", karten[i]);
+
+// }
+*************
+
+Das habe ich dann noch etwas verschönert mit ein paar \n, \t und die Karten in Klammern gesetzt. Für eine schönere Ansicht wollte ich noch den Text in den Klammern zentrieren, hab mir das von Chatgpt zeigen lassen aber es nicht verstanden also ist es erstmal ein nice to have was ich noch nicht einbaue.
+So dass die Anzeige vorab so aussieht:
+*************
+Oberste Karte in der Mitte: Pik 6
+
+Karten in der Mitte:
+
+[Pik 4       ]  [Kreuz 7     ]  [Herz Bube   ]  [Pik 6       ]
+*************
+
+Dann hab ich die Hand von P1 (Player1) hinzugefügt mit dem selben prinzip wie auch in der mitte
+*************
+// Array für die Karten von Player 1
+const char *handP1[4];
+
+// Anzahl der Karten von P1
+
+int anzahlKartenP1 = 0;
+
+// Karten werden P1 zugeteilt und aus dem Deck entfernt
+for (int i = 0; i < 4; i++) {
+    int zahl = rand() % anzahl;
+
+    handP1[anzahlKartenP1] = karten[zahl];
+    anzahlKartenP1++;
+
+    for (int j = zahl; j < anzahl - 1; j++) {
+        karten[j] = karten[j + 1];
+    }
+    anzahl--;
+}
+*************
 
